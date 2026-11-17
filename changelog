@@ -3,7 +3,6 @@
 **Повна підтримка 23.5.0 та Atmosphere 1.12.2**
 Патч для підтримки старого homebrew більше не працює, тому деякі старі homebrew можуть перестати працювати. Щоб це виправити, пропачте їх через https://hbpatcher.alula.me/
 Старий форвардер HBMenu буде також запускатися з помилкою. Перевстановіть його з `games/Homebrew menu [03DB12780BD84000][v0].nsp` через DBI як гру. Щоб потрапити в HBMenu без форвардера, запустіть Альбоми, утримуючи кнопку R (тримайте, поки не запуститься). Подробиці тут - https://switch.customfw.xyz/hbl
-Кастомні теми не працюють на прошивці 23.0.0+. Якщо консоль видає помилку під час увімкнення — видаліть папку `atmosphere/contents/0100000000001000/` з карти пам'яті
 
 **938**
 * [**Видалено**] Ultrahand-Reload (`switch/Ultrahand-Reload`). Він приходив разом з [nx-ovlloader](https://github.com/ppkantorski/nx-ovlloader), а Кефіру не потрібен. Під час оновлення його папка видаляється з карти пам'яті.
@@ -75,7 +74,6 @@ ____
 **Full support for 23.5.0 and Atmosphere 1.12.2**
 The patch for legacy homebrew support no longer works, so some older homebrew applications may stop working. To fix this, patch them via https://hbpatcher.alula.me/
 The old HBMenu forwarder will also launch with an error. Reinstall it from 'games/Homebrew menu [03DB12780BD84000][v0].nsp' through DBI as a game. To access HBMenu without the forwarder, launch Album while holding the R button (hold until it opens). Details here - https://switch.customfw.xyz/hbl
-Custom themes do not work on firmware 23.0.0+. If your console crashes during boot, delete the 'atmosphere/contents/0100000000001000/' folder from your SD card.
 
 **938**
 * [**Removed**] Ultrahand-Reload (`switch/Ultrahand-Reload`). It came with [nx-ovlloader](https://github.com/ppkantorski/nx-ovlloader), and Kefir does not need it. The update deletes its folder from the SD card.
