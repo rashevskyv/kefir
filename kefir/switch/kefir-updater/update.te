@@ -459,8 +459,15 @@ if (fsexists("sd:/atmosphere/config/system_settings.bkp")) {
 
 if (oc) {
 	copydir("sd:/config/oc/atmosphere", "sd:/")
-	copydir("sd:/config/oc/config", "sd:/")
+	copydir("sd:/config/oc/bootloader", "sd:/")
 	copydir("sd:/config/oc/switch", "sd:/")
+	# Keep the user's sys-clk config.ini (game profiles): the template only when there is none.
+	# log.flag is not copied: it turns on the sys-clk log on the SD card.
+	mkdir("sd:/config/sys-clk")
+	if (!fsexists("sd:/config/sys-clk/config.ini")) {
+		copyfile("sd:/config/oc/config/sys-clk/config.ini", "sd:/config/sys-clk/config.ini")
+	}
+	copyfile("sd:/config/oc/config/sys-clk/config.ini.template", "sd:/config/sys-clk/config.ini.template")
 
 }
 
