@@ -4,6 +4,9 @@
 Патч для підтримки старого homebrew більше не працює, тому деякі старі homebrew можуть перестати працювати. Щоб це виправити, пропачте їх через https://hbpatcher.alula.me/
 Старий форвардер HBMenu буде також запускатися з помилкою. Перевстановіть його з `games/Homebrew menu [03DB12780BD84000][v0].nsp` через DBI як гру. Щоб потрапити в HBMenu без форвардера, запустіть Альбоми, утримуючи кнопку R (тримайте, поки не запуститься). Подробиці тут - https://switch.customfw.xyz/hbl
 
+**939**
+* [**Виправлено**] Вбудований браузер на прошивці 23.0.1 без Nextendo показував «Ця функція недоступна». У `atmosphere/exefs_patches/disable_ca_verification` додано патч ssl для 23.0.1. Раніше цей патч приходив тільки разом з Nextendo і зникав, коли Nextendo вимикали.
+
 **938**
 * [**Видалено**] Ultrahand-Reload (`switch/Ultrahand-Reload`). Він приходив разом з [nx-ovlloader](https://github.com/ppkantorski/nx-ovlloader), а Кефіру не потрібен. Під час оновлення його папка видаляється з карти пам'яті.
 
@@ -74,6 +77,9 @@ ____
 **Full support for 23.5.0 and Atmosphere 1.12.2**
 The patch for legacy homebrew support no longer works, so some older homebrew applications may stop working. To fix this, patch them via https://hbpatcher.alula.me/
 The old HBMenu forwarder will also launch with an error. Reinstall it from 'games/Homebrew menu [03DB12780BD84000][v0].nsp' through DBI as a game. To access HBMenu without the forwarder, launch Album while holding the R button (hold until it opens). Details here - https://switch.customfw.xyz/hbl
+
+**939**
+* [**Fixed**] The built-in browser on firmware 23.0.1 without Nextendo showed "This feature is not available". `atmosphere/exefs_patches/disable_ca_verification` now has the ssl patch for 23.0.1. Before, this patch came only with Nextendo and was removed when Nextendo was switched off.
 
 **938**
 * [**Removed**] Ultrahand-Reload (`switch/Ultrahand-Reload`). It came with [nx-ovlloader](https://github.com/ppkantorski/nx-ovlloader), and Kefir does not need it. The update deletes its folder from the SD card.
