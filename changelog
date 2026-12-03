@@ -4,7 +4,14 @@
 Патч для підтримки старого homebrew більше не працює, тому деякі старі homebrew можуть перестати працювати. Щоб це виправити, пропачте їх через https://hbpatcher.alula.me/
 Старий форвардер HBMenu буде також запускатися з помилкою. Перевстановіть його з `games/Homebrew menu [03DB12780BD84000][v0].nsp` через DBI як гру. Щоб потрапити в HBMenu без форвардера, запустіть Альбоми, утримуючи кнопку R (тримайте, поки не запуститься). Подробиці тут - https://switch.customfw.xyz/hbl
 
-**939**
+**940**
+* [**Оновлено**] [Kefir Hub 0.14.511](https://github.com/rashevskyv/kefir-hub/releases/tag/0.14.511) — Додано підтримку Switch 2 для керування Joy-Con 2 як мишею, операцій з іграми й автокопій збережень, USB-експорт на ПК, розширені MTP/FTP, а також виправлено встановлення NSZ/XCZ і зависання потоків.
+* [**Оновлено**] [NXLoad v1.0.5.6](https://github.com/Small182/NXLoad/releases/tag/v1.0.5.6) — Збільшено максимальний розмір каталогу та незначно оновлено інтерфейс.
+* [**Оновлено**] [TorrentShopNX 2.29](https://github.com/Langegen/TorrentShopNX/releases/tag/2.29) — Оновлено каталог із боковою панеллю та клікабельними бейджами, додано вбудовану клавіатуру, USB-встановлення й GitLab для Homebrew, традиційну китайську та в’єтнамську локалізації й виправлено торрент-рушій.
+* [**Оновлено**] [pipensx 1.8.0](https://gitlab.com/pipensx-group/pipensx/-/releases/1.8.0) — Додано прямі HTTP-завантаження notUltraNX, каталоги GBA та Homebrew, архівування ігор зі ярликами відновлення HOME, а також відновлення передач TorBox і дзеркала каталогів GitLab/GitVerse.
+* [**Оновлено**] [Sys Con 2.1.2](https://github.com/o0Zz/sys-con/releases/tag/2.1.2) — Виправлено зупинку sys-con при одночасному підключенні двох USB-контролерів.
+* [**Оновлено**] [Ultrahand Overlay v2.6.4](https://github.com/ppkantorski/Ultrahand-Overlay/releases/tag/v2.6.4) — Зменшено використання системних служб і стеку, виправлено збої та проблеми скляного ефекту VIC у іграх, homebrew, аплетах і під час сну.
+* [**Оновлено**] [Nx Ovlloader v2.0.4](https://github.com/ppkantorski/nx-ovlloader/releases/tag/v2.0.4) — Додано можливість мапування вводу-виводу регістрів контролера дисплея для розробників оверлеїв.
 * [**Виправлено**] Вбудований браузер без Nextendo показував «Ця функція недоступна». Перед запуском браузер перевіряє версію на `bvc-hac-lp1.cdn.nintendo.net`, а Кефір блокував цей сервер. Тепер `atmosphere/hosts/default.txt` направляє його на сервер Nextendo, а в `atmosphere/exefs_patches/disable_ca_verification` додано патч ssl для 23.0.1, без якого сертифікат цього сервера не проходить.
 
 **938**
@@ -78,8 +85,15 @@ ____
 The patch for legacy homebrew support no longer works, so some older homebrew applications may stop working. To fix this, patch them via https://hbpatcher.alula.me/
 The old HBMenu forwarder will also launch with an error. Reinstall it from 'games/Homebrew menu [03DB12780BD84000][v0].nsp' through DBI as a game. To access HBMenu without the forwarder, launch Album while holding the R button (hold until it opens). Details here - https://switch.customfw.xyz/hbl
 
-**939**
-* [**Fixed**] The built-in browser without Nextendo showed "This feature is not available". Before it starts, the browser checks its version at `bvc-hac-lp1.cdn.nintendo.net`, and Kefir blocked this server. Now `atmosphere/hosts/default.txt` sends it to the Nextendo server, and `atmosphere/exefs_patches/disable_ca_verification` has the ssl patch for 23.0.1, which this server's certificate needs.
+**940**
+* [**Updated**] [NXLoad v1.0.5.6](https://github.com/Small182/NXLoad/releases/tag/v1.0.5.6) — Increased the maximum catalog size and slightly updated the interface.
+* [**Updated**] [TorrentShopNX 2.29](https://github.com/Langegen/TorrentShopNX/releases/tag/2.29) — Updated the catalog with a sidebar and clickable badges, added an integrated keyboard, USB installation, and GitLab for Homebrew, Traditional Chinese and Vietnamese localizations, and fixed the torrent engine.
+* [**Updated**] [pipensx 1.8.0](https://gitlab.com/pipensx-group/pipensx/-/releases/1.8.0) — Added direct HTTP downloads for notUltraNX, GBA and Homebrew catalogs, game archiving with HOME restore shortcuts, as well as restoration of TorBox transfers and GitLab/GitVerse catalog mirrors.
+* [**Updated**] [Kefir Hub 0.14.492](https://github.com/rashevskyv/kefir-hub/releases/tag/0.14.492) — Added Switch 2 support with game management and dumping, App Store and USB 3.0, as well as a saves section in FTP/Web, improved game compression, and fixed MTP connection loss and freezes when exiting.
+* [**Updated**] [Sys Con 2.1.2](https://github.com/o0Zz/sys-con/releases/tag/2.1.2) — Fixed sys-con stopping when two USB controllers are connected simultaneously.
+* [**Updated**] [Ultrahand Overlay v2.6.4](https://github.com/ppkantorski/Ultrahand-Overlay/releases/tag/v2.6.4) — Reduced system service and stack usage, fixed crashes and VIC glass effect issues in games, homebrew, applets, and during sleep.
+* [**Updated**] [Nx Ovlloader v2.0.4](https://github.com/ppkantorski/nx-ovlloader/releases/tag/v2.0.4) — Added the ability for overlay developers to map display controller register I/O.
+* [**Fixed**] The built-in browser without Nextendo displayed “This feature is unavailable.” Before launching, the browser checks the version at `bvc-hac-lp1.cdn.nintendo.net`, and Kefir blocked this server. Now `atmosphere/hosts/default.txt` redirects it to the Nextendo server, and an ssl patch for 23.0.1 has been added to `atmosphere/exefs_patches/disable_ca_verification`, without which this server's certificate does not validate.
 
 **938**
 * [**Removed**] Ultrahand-Reload (`switch/Ultrahand-Reload`). It came with [nx-ovlloader](https://github.com/ppkantorski/nx-ovlloader), and Kefir does not need it. The update deletes its folder from the SD card.
