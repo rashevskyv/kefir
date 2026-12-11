@@ -129,6 +129,7 @@ if (fsexists("sd:/kefir")) {
 	delfile("sd:/boot.ini");
 
 	# exefs_patches: every folder except nextendo_* (Kefir Hub installs and owns those; the Kefir zip has none)
+	# and "<title id> <mod name>", the IPS mods the user installed with Kefir Hub.
 	xpRoot = "sd:/atmosphere/exefs_patches"
 	if (fsexists(xpRoot)) {
 		xpList = readdir(xpRoot)
@@ -137,6 +138,11 @@ if (fsexists("sd:/kefir")) {
 			xpKeep = 0
 			xpParts = xpName.split("nextendo_")
 			if (xpParts.len() > 1) { if (xpParts[0] == "") { xpKeep = 1 } }
+			xpWords = xpName.split(" ")
+			if (xpWords.len() > 1) {
+				xpId = xpWords[0]
+				if (xpId.len() == 16) { xpKeep = 1 }
+			}
 			if (xpKeep == 0) { deldir(xpRoot + "/" + xpName) }
 		}
 	}

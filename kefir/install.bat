@@ -74,7 +74,8 @@ echo.
 
 if exist "%sd%:\atmosphere\config\system_settings.ini" (copy "%sd%:\atmosphere\config\system_settings.ini" "%sd%:\atmosphere\config\system_settings.bkp")
 
-if exist "%sd%:\atmosphere\exefs_patches" (RD /s /q "%sd%:\atmosphere\exefs_patches")
+rem Folders named "<title id> <mod name>" are the user's mods, installed with Kefir Hub: they stay.
+for /f "delims=" %%D in ('dir /b /ad "%sd%:\atmosphere\exefs_patches" 2^>nul ^| findstr /v /r /c:"^................ "') do RD /s /q "%sd%:\atmosphere\exefs_patches\%%D"
 if exist "%sd%:\atmosphere\kip_patches" (RD /s /q "%sd%:\atmosphere\kip_patches")
 if exist "%sd%:\atmosphere\hekate_kips" (RD /s /q "%sd%:\atmosphere\hekate_kips")
 if exist "%sd%:\bootloader\debug" (RD /s /q "%sd%:\bootloader\debug")
