@@ -13,10 +13,14 @@ Main differences from vanilla Atmosphere:
   * Removal of ACID signature verification for using homebrew without patches
   * Removal of system logging to prevent memory card cluttering and excessive usage
   * Redirection of saves from internal memory to memory card when using emuNAND to reduce the probability of losing them if emuNAND fails (optional)
+  * [Xenosphere](https://github.com/aks796/xenosphere) memory patches for game ports: programs named `vita32*`, `ctr32*`, `big32*` and Autorun get their own memory layout
+  * Boot with `exosphere.bin` from [Horizon-OC](https://github.com/Horizon-OC/Horizon-OC)
 
 **Kefir** is **not a firmware**! It's a collection consisting of Atmosphere firmware and the necessary minimum of recommended programs, plugins, modules and other software.
 
-Latest supported system version: **23.5.0**.
+Latest supported system version: **23.6.0** (Atmosphere 1.12.3).
+
+> **Nextendo no longer works.** Nintendo closed the project with a DMCA notice. Online play through Nextendo is not available. Kefir Hub no longer has the **Nextendo** item and removes the Nextendo files from the memory card by itself.
 
 ## Why do you need Kefir?
 
@@ -34,7 +38,17 @@ Kefir 3 has one main app: **[Kefir Hub](https://github.com/rashevskyv/kefir-hub)
 | Linkalho | Kefir Hub → **Tools** → **Tools** → **Users** (account linking) |
 | Ultrahand menus: Settings, Software, Theme, Translate Interface | Kefir Hub → **Tools** → **Kefir Settings**, **Software** and **Themes** |
 
+| DBI | Kefir Hub: game installation (USB, MTP, network, memory card), MTP, saves |
+
 In Kefir Hub, press **R** to open **Tools**. The first start shows short hints about where everything is.
+
+### DBI is no longer a part of Kefir
+
+Starting with Kefir 943, DBI does not ship with the pack. Kefir Hub does its job.
+
+  * If DBI is already on your memory card, a Kefir update does not remove it. Kefir Hub keeps it up to date: **Tools** → **Updater** → **Apps**
+  * To install DBI, open **Kefir Hub** → **Tools** → **Software** → **DBI** and select a language. All languages from the translation list are available
+  * If Kefir Hub lacks a feature that you used in DBI, tell us in [Issues](https://github.com/rashevskyv/kefir-hub/issues)
 
 ## Kefir composition
 
@@ -46,7 +60,6 @@ In Kefir Hub, press **R** to open **Tools**. The first start shows short hints a
   * [TegraExplorer](https://github.com/rashevskyv/TegraExplorer/) - file manager for Switch in the form of a payload. Analog of GodMode9 for 3DS. Kefir also uses it to install its updates
 5. **Installed Homebrew**
   * [Kefir Hub](https://github.com/rashevskyv/kefir-hub) - the main app of Kefir: homebrew menu, Kefir and system updates, game installation (USB, MTP, network), saves, account linking, themes, homebrew store, Kefir settings, system tools
-  * [DBI](https://github.com/rashevskyv/dbi) - program for installing games via USB or from memory card. On a PC, use [DBI Backend Qt](https://github.com/rashevskyv/dbibackend-qt) with it
   * [NXThemes Installer](https://github.com/exelix11/SwitchThemeInjector) - custom themes manager
   * [NX-Activity-Log](https://github.com/aoihera/NX-Activity-Log) - Nintendo Switch play activity visualizer
   * [pipensx](https://gitlab.com/pipensx-group/pipensx) - torrent catalog viewer and downloader
@@ -138,13 +151,13 @@ In hekate, autoboot is set by default. That is, when the console starts, the hek
 ### **Important Information!**
 
   * Reboot to hekate happens directly from the firmware, through the normal reboot menu. Just hold (VOL-) during the kefir splash screen
-  * You can access your memory card without removing it from the console via MTP in **Kefir Hub** or **DBI** (**Run MTP Responder**), or through hekate (does not work correctly for everyone, **it is impossible to update kefir via MTP**)
+  * You can access your memory card without removing it from the console via MTP in **Kefir Hub**, or through hekate (does not work correctly for everyone, **it is impossible to update kefir via MTP**)
   * Installing and updating kefir are done the same way!
   * If you encounter the "**Is BEK missing**" error, turn off the console and turn it on again.
 
 ## Additional Information
-* Kefir settings are in **Kefir Hub** → **Tools** → **Kefir Settings**: overclock, 40 MB applet memory, USB 3.0, emuMMC saves on the memory card, 8GB memory mode, Nextendo, interface translation
-* DBI updates and the homebrew store (App Store) are in **Kefir Hub** → **Tools** → **Software**
+* Kefir settings are in **Kefir Hub** → **Tools** → **Kefir Settings**: overclock, 40 MB applet memory, USB 3.0, emuMMC saves on the memory card, 8GB memory mode, interface translation
+* DBI installation in any language and the homebrew store (App Store) are in **Kefir Hub** → **Tools** → **Software**
 * To switch to semi-stock
   * **From the firmware itself**: open Ultrahand ((L) + **d-pad down** + (R3)) > `Kefir Menu` > `Semi-Stock Status`
   * **When starting the console**: Navigate to hekate and select `More-configs` > `Semi-stock (Legacy)`
@@ -153,6 +166,8 @@ In hekate, autoboot is set by default. That is, when the console starts, the hek
 
 ### Overclocking
 * To turn overclocking on or off, open **Kefir Hub** → **Tools** → **Kefir Settings** → `Overclock status`
+* The [sys-clk](https://github.com/retronx-team/sys-clk) overlay with Kefir patches sets the frequencies. It opens from the Ultrahand menu and has the same look and controls as Ultrahand
+* Kefir also boots with `exosphere.bin` from [Horizon-OC](https://github.com/Horizon-OC/Horizon-OC), if you install that overclock yourself
 
 ### 8GB Memory Support Mode
 * **Only for consoles with physically soldered 8GB RAM.** Other consoles will not boot correctly

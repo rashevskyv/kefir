@@ -10,6 +10,28 @@ emunand=1
 
 wait={t=timer()while(timer()<(t+tw)){print()}}
 
+# Step line: row 2 shows the current step (stMsg), row 3 is free for the names that
+# copydir/deldir print (they clear the rest of their line themselves).
+# A screen row has 79 characters: 79 spaces clear the full row in the background color.
+stClr="                                                                               "
+# Prints lnS in one row: a text longer than 79 characters shows its first 38 characters,
+# "..." and its last 38 characters, so it never goes on to the next row.
+ln={
+	lnL = lnS.len()
+	if (lnL > 79) {
+		print(lnS - (lnL - 38))
+		print("...")
+		lnI = lnL - 38
+		while (lnI < lnL) {
+			print(lnS.get(lnI))
+			lnI = lnI + 1
+		}
+	}.else() {
+		print(lnS)
+	}
+}
+st={printpos(0, 2) print(stClr) printpos(0, 3) print(stClr) printpos(0, 2) ln(lnS = "  " + stMsg) printpos(0, 3)}
+
 if (is_erista()){
 	if (fsexists("sd:/switch/prod.keys")) 
 	{
@@ -95,19 +117,21 @@ emunand=!fsexists("sd:/config/uberhand/packages/settings/stock")
 oc=fsexists("sd:/atmosphere/kips/kefir.kip")
 
 # Force mission control status
-missioncontrol=0
+# missioncontrol=0
 # syscon=0
 # oc=0
 
 # 1. Удаляем папки и файлы
-p("* Removing old files")
+clear()
+p("* Removing old files...")
+spinner(1, 24, 1, 0x00FF00)
 
-# if update 
+# if update
 if (fsexists("sd:/kefir")) {
+	st(stMsg = "Removing: old Kefir files")
 	delfile("sd:/hbmenu.nro");
 	delfile("sd:/switch/NxThemesInstaller/NxThemesInstaller.nro");
 	delfile("sd:/switch/daybreak/daybreak.nro");
-	delfile("sd:/switch/dbi/dbi.nro");
 	delfile("sd:/switch/NX-Activity-Log.nro");
 	delfile("sd:/switch/kefir-updater/kefir-updater.nro");
 	delfile("sd:/switch/kefir-updater/kefir-updater.bin");
@@ -135,6 +159,7 @@ if (fsexists("sd:/kefir")) {
 		xpList = readdir(xpRoot)
 		xpDirs = xpList.folders.copy()
 		xpDirs.foreach("xpName") {
+			st(stMsg = "Checking: atmosphere/exefs_patches/" + xpName)
 			xpKeep = 0
 			xpParts = xpName.split("nextendo_")
 			if (xpParts.len() > 1) { if (xpParts[0] == "") { xpKeep = 1 } }
@@ -146,6 +171,7 @@ if (fsexists("sd:/kefir")) {
 			if (xpKeep == 0) { deldir(xpRoot + "/" + xpName) }
 		}
 	}
+	st(stMsg = "Removing: old sysmodules")
 	deldir("sd:/atmosphere/kip_patches");
 	deldir("sd:/atmosphere/contents/690000000000000D");
 	deldir("sd:/atmosphere/contents/420000000007E51A");
@@ -158,6 +184,7 @@ if (fsexists("sd:/kefir")) {
 	deldir("sd:/switch/Ultrahand-Reload");
 }
 
+st(stMsg = "Removing: old apps")
 delfile("sd:/hekate_ctcaer*.bin");
 delfile("sd:/switch/pplay.nro");
 delfile("sd:/switch/NX-SHELL.nro");
@@ -170,6 +197,7 @@ delfile("sd:/btpair.nro");
 
 # Kefir Hub: leftovers of an unfinished profile dump/restore. Completed packs, .zip backups,
 # tegraexplorer/restore_backup and Undo_restore_if_wont_boot.te are kept.
+st(stMsg = "Checking: config/kefir")
 hubPending = "sd:/config/kefir/restore_pending"
 if (fsexists(hubPending)) { deldir(hubPending) }
 hubNt = "sd:/config/kefir/nand_transfer"
@@ -194,6 +222,7 @@ if (fsexists("sd:/startup.te")) {
 	if (hubRaw.find("# kefir-hub-owned".bytes()) + 1) { delfile("sd:/startup.te") }
 }
 
+st(stMsg = "Removing: old apps and payloads")
 delfile("sd:/install.bat");
 delfile("sd:/switch/reboot_to_payload.nro");
 delfile("sd:/switch/sx.nro");
@@ -237,12 +266,22 @@ if (!fsexists("sd:/atmosphere/config/system_settings.bkp")) {
 		copyfile("sd:/atmosphere/config/system_settings.ini", "sd:/atmosphere/config/system_settings.bkp")
 	}
 }
-delfile("sd:/atmosphere/kips/fs_mitm.kip");
-delfile("sd:/atmosphere/kips/ldn_mitm.kip");
-delfile("sd:/atmosphere/kips/pm.kip");
-delfile("sd:/atmosphere/kips/sm.kip");
-delfile("sd:/atmosphere/kips/ams_mitm.kip");
-delfile("sd:/atmosphere/kips/loader.kip");
+# Third-party KIPs (Horizon-OC hoc.kip, loader.kip, ...) replace parts of Atmosphere and stop the boot
+# after a firmware update. Every file except Kefir's own kefir.kip moves to atmosphere/kips_disabled.
+kipRoot = "sd:/atmosphere/kips"
+kipOff = "sd:/atmosphere/kips_disabled"
+if (fsexists(kipRoot)) {
+	kipList = readdir(kipRoot)
+	kipFiles = kipList.files.copy()
+	kipFiles.foreach("kipName") {
+		if (kipName != "kefir.kip") {
+			st(stMsg = "Turning off: atmosphere/kips/" + kipName)
+			mkdir(kipOff)
+			delfile(kipOff + "/" + kipName)
+			movefile(kipRoot + "/" + kipName, kipOff + "/" + kipName)
+		}
+	}
+}
 delfile("sd:/atmosphere/flags/hbl_cal_read.flag");
 delfile("sd:/atmosphere/exosphere.bin");
 delfile("sd:/atmosphere/loader.ini");
@@ -281,6 +320,7 @@ delfile("sd:/switch/kefir-updater/cheats.zip");
 delfile("sd:/switch/kefir-updater/kefir.zip");
 delfile("sd:/switch/kefir-updater/firmware.zip");
 
+st(stMsg = "Removing: old folders and sysmodules")
 deldir("sd:/atmosphere/hekate_kips");
 deldir("sd:/bootloader/debug");
 deldir("sd:/modules");
@@ -373,6 +413,7 @@ if (!fsexists("sd:/switch/tinfoil/locations.bkp")) {
 	}
 }
 
+st(stMsg = "Removing: old package settings")
 deldir("sd:/switch/.packages/Settings/Advanced");
 delfile("sd:/switch/.packages/Settings/Advanced");
 if (!fsexists("sd:/switch/.packages/package.ini")) {
@@ -386,27 +427,37 @@ delfile("sd:/switch/.packages/Software/DBI/Fan Translations/config.ini");
 delfile("sd:/switch/.packages/Theme/config.ini");
 delfile("sd:/switch/.packages/Translate Interface/config.ini");
 
-p()
-p("Done")
+spinner(0)
+st(stMsg = "Done")
 wait(tw = 1000)
 
 if (fsexists("sd:/kefir")) {
 	# 2. Копируем кефир на карту 
 	clear()
-	p("* Copy kefir to SD")
+	p("* Copying Kefir to the SD card...")
+	# The spinner turns after the title (column 34, row 1): the screen shows that the copy runs.
+	spinner(1, 34, 1, 0x00FF00)
 
 	# Sysmodules that are not in the new Kefir lose boot2.flag: one built for an older
 	# Atmosphere can hang the boot (black screen). Kefir Hub can turn them back on.
 	sysDir = "sd:/atmosphere/contents"
+	# Turned-off sysmodules are listed from row 5 down, under the step line.
+	sysRow = 5
 	if (fsexists(sysDir)) {
+		st(stMsg = "Checking: atmosphere/contents")
 		sysList = readdir(sysDir)
 		sysDirs = sysList.folders.copy()
 		sysDirs.foreach("sysName") {
+			st(stMsg = "Checking: atmosphere/contents/" + sysName)
 			sysFlag = sysDir + "/" + sysName + "/flags/boot2.flag"
 			if (fsexists(sysFlag)) {
 				if (!fsexists("sd:/kefir/atmosphere/contents/" + sysName)) {
 					delfile(sysFlag)
-					p("  Sysmodule turned off: " + sysName)
+					if (sysRow < 40) {
+						printpos(0, sysRow)
+						ln(lnS = "  Sysmodule turned off: " + sysName)
+						sysRow = sysRow + 1
+					}
 				}
 			}
 		}
@@ -414,22 +465,40 @@ if (fsexists("sd:/kefir")) {
 
 	deldir("sd:/kefir/switch/kefirupdater/")
 	# bootloader goes first: after a failed copy hekate still starts this update again.
+	st(stMsg = "Copying: bootloader")
 	copyErr = copydir("sd:/kefir/bootloader", "sd:/")
-	if (!copyErr) { copyErr = copydir("sd:/kefir/atmosphere", "sd:/") }
-	if (!copyErr) { copyErr = copydir("sd:/kefir/config", "sd:/") }
-	if (!copyErr) { copyErr = copydir("sd:/kefir/switch", "sd:/") }
-	if (!copyErr) { copyErr = copyfile("sd:/atmosphere/reboot_payload.bin", "sd:/payload.bin") }
 	if (!copyErr) {
-		if (boot) { copyErr = copyfile("sd:/kefir/boot.dat", "sd:/boot.dat") }
+		st(stMsg = "Copying: atmosphere")
+		copyErr = copydir("sd:/kefir/atmosphere", "sd:/")
+	}
+	if (!copyErr) {
+		st(stMsg = "Copying: config")
+		copyErr = copydir("sd:/kefir/config", "sd:/")
+	}
+	if (!copyErr) {
+		st(stMsg = "Copying: switch")
+		copyErr = copydir("sd:/kefir/switch", "sd:/")
+	}
+	if (!copyErr) {
+		st(stMsg = "Copying: payload.bin")
+		copyErr = copyfile("sd:/atmosphere/reboot_payload.bin", "sd:/payload.bin")
+	}
+	if (!copyErr) {
+		if (boot) {
+			st(stMsg = "Copying: boot.dat")
+			copyErr = copyfile("sd:/kefir/boot.dat", "sd:/boot.dat")
+		}
 	}
 	if (copyErr) {
 		# Keep /kefir and the update boot: the next start copies again.
+		spinner(0)
 		p()
 		p("Copy error " + copyErr.str() + ". The SD card can be full.")
 		p("Hold POWER to turn the console off. Free space on the SD card.")
 		p("Turn the console on: the update starts again.")
 		pe()
 	}
+	st(stMsg = "Copying: games")
 	copydir("sd:/kefir/games", "sd:/")
 
 	if(boot) {
@@ -437,9 +506,11 @@ if (fsexists("sd:/kefir")) {
 	}
 
 	if(pegascape) {
+		st(stMsg = "Copying: pegascape")
 		copydir("sd:/kefir/pegascape", "sd:/")
 	}
-	
+
+	st(stMsg = "Copying: exosphere.ini, hbmenu.nro, keys.txt")
 	copyfile("sd:/kefir/exosphere.ini", "sd:/exosphere.ini")
 	copyfile("sd:/kefir/hbmenu.nro", "sd:/hbmenu.nro")
 	copyfile("sd:/kefir/keys.txt", "sd:/keys.txt")
@@ -447,8 +518,8 @@ if (fsexists("sd:/kefir")) {
 	delfile("sd:/atmosphere/fusee-secondary.bin.aio");
 	delfile("sd:/sept/payload.bin.aio");
 	delfile("sd:/payload.bin.aio");
-	p()
-	p("Done")
+	spinner(0)
+	st(stMsg = "Done")
 	wait(tw = 1000)
 }
 
@@ -464,8 +535,14 @@ if (fsexists("sd:/atmosphere/config/system_settings.bkp")) {
 }
 
 if (oc) {
+	clear()
+	p("* Copying overclock files...")
+	spinner(1, 29, 1, 0x00FF00)
+	st(stMsg = "Copying: config/oc/atmosphere")
 	copydir("sd:/config/oc/atmosphere", "sd:/")
+	st(stMsg = "Copying: config/oc/bootloader")
 	copydir("sd:/config/oc/bootloader", "sd:/")
+	st(stMsg = "Copying: config/oc/switch")
 	copydir("sd:/config/oc/switch", "sd:/")
 	# Keep the user's sys-clk config.ini (game profiles): the template only when there is none.
 	# log.flag is not copied: it turns on the sys-clk log on the SD card.
@@ -474,12 +551,14 @@ if (oc) {
 		copyfile("sd:/config/oc/config/sys-clk/config.ini", "sd:/config/sys-clk/config.ini")
 	}
 	copyfile("sd:/config/oc/config/sys-clk/config.ini.template", "sd:/config/sys-clk/config.ini.template")
-
+	spinner(0)
+	st(stMsg = "Done")
+	wait(tw = 1000)
 }
 
 # Чиним атрибуты и удаляем маковый мусор
 clear()
-p("* Fix attributes and remove macos related garbage")
+p("* Fixing file attributes, removing macOS junk...")
 fixandclean()
 p()
 p("Done")
@@ -487,9 +566,12 @@ wait(tw = 1000)
 
 # 3. Подчищаем за собой
 clear()
-p("* Remove update folder")
+p("* Removing the update folder...")
+spinner(1, 32, 1, 0x00FF00)
 
+st(stMsg = "Removing: kefir")
 deldir("sd:/kefir")
+st(stMsg = "Removing: update boot entry")
 delfile("sd:/switch/kefir-updater/startup.te")
 delfile("sd:/switch/kefir-updater/update.te")
 
@@ -540,8 +622,8 @@ if (maj != 4) {
 	delfile("sd:/boot.ini")
 }
 
-p()
-p("Done")
+spinner(0)
+st(stMsg = "Done")
 
 wait(tw = 1000)
 p("* If freeze or error, reboot manualy with holding power button")

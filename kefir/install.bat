@@ -61,7 +61,7 @@ if not exist "%sd%:\switch\tinfoil\locations.bkp" (
 
 if exist "%sd%:\atmosphere\kips\kefir.kip" (set oc=1)
 
-set missioncontrol=0
+@REM set missioncontrol=0
 @REM set syscon=0
 @REM set oc=0
 
@@ -135,12 +135,12 @@ if exist "%sd%:\atmosphere\hbl.json" (del "%sd%:\atmosphere\hbl.json")
 if exist "%sd%:\atmosphere\BCT.ini" (del "%sd%:\atmosphere\BCT.ini")
 if exist "%sd%:\atmosphere\config\BCT.ini" (del "%sd%:\atmosphere\config\BCT.ini")
 if exist "%sd%:\atmosphere\package3" (del "%sd%:\atmosphere\package3")
-if exist "%sd%:\atmosphere\kips\loader.kip" (RD /s /q  "%sd%:\atmosphere\kips\loader.kip")
-if exist "%sd%:\atmosphere\kips\fs_mitm.kip" (RD /s /q  "%sd%:\atmosphere\kips\fs_mitm.kip")
-if exist "%sd%:\atmosphere\kips\ldn_mitm.kip" (RD /s /q  "%sd%:\atmosphere\kips\ldn_mitm.kip")
-if exist "%sd%:\atmosphere\kips\pm.kip" (RD /s /q  "%sd%:\atmosphere\kips\pm.kip")
-if exist "%sd%:\atmosphere\kips\sm.kip" (RD /s /q  "%sd%:\atmosphere\kips\sm.kip")
-if exist "%sd%:\atmosphere\kips\ams_mitm.kip" (RD /s /q  "%sd%:\atmosphere\kips\ams_mitm.kip")
+rem Third-party KIPs (Horizon-OC hoc.kip, loader.kip, ...) replace parts of Atmosphere and stop the boot
+rem after a firmware update. Every file except Kefir's own kefir.kip moves to atmosphere\kips_disabled.
+for %%K in ("%sd%:\atmosphere\kips\*") do if /i not "%%~nxK"=="kefir.kip" (
+	if not exist "%sd%:\atmosphere\kips_disabled" mkdir "%sd%:\atmosphere\kips_disabled"
+	move /y "%%K" "%sd%:\atmosphere\kips_disabled\" >nul
+)
 if exist "%sd%:\atmosphere\erpt_reports" (RD /s /q  "%sd%:\atmosphere\erpt_reports")
 if exist "%sd%:\atmosphere\flags\hbl_cal_read.flag" (del "%sd%:\atmosphere\flags\hbl_cal_read.flag")
 if exist "%sd%:\atmosphere\exosphere.bin" (del "%sd%:\atmosphere\exosphere.bin")
@@ -261,7 +261,6 @@ if exist "%sd%:\switch\dbi.nro" (del "%sd%:\switch\dbi.nro")
 if exist "%sd%:\switch\btpair.nro" (del "%sd%:\switch\btpair.nro")
 if exist "%sd%:\switch\btpair\btpair.nro" (del "%sd%:\switch\btpair\btpair.nro")
 if exist "%sd%:\switch\.DBI.nro.star" (del "%sd%:\switch\.DBI.nro.star")
-if exist "%sd%:\switch\dbi\dbi.nro" (del "%sd%:\switch\dbi\dbi.nro")
 if exist "%sd%:\switch\Lockpick\Lockpick.nro" (del "%sd%:\switch\Lockpick\Lockpick.nro")
 if exist "%sd%:\switch\Lockpick.nro" (del "%sd%:\switch\Lockpick.nro")
 if exist "%sd%:\switch\nxmtp.nro" (del "%sd%:\switch\nxmtp.nro")

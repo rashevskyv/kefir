@@ -1,8 +1,29 @@
 ## Changelog
 #### **UKR**
-**Повна підтримка 23.5.0 та Atmosphere 1.12.2**
+**Повна підтримка 23.6.0 та Atmosphere 1.12.3**
+DBI більше не входить до Кефіру, його функції виконує Kefir Hub. Встановлений DBI лишається на карті пам'яті. Встановити DBI будь-якою мовою можна в Kefir Hub → Інструменти → Додаткові програми → DBI. Якщо в Kefir Hub бракує функції, якою ви користувалися в DBI, напишіть про це в Issues: https://github.com/rashevskyv/kefir-hub/issues
+Nextendo більше не працює: Nintendo закрила проєкт через DMCA.
+Horizon-OC 2.6.1 не підтримує прошивку 23.6.0: з його файлом `hoc.kip` консоль показує чорний екран. Кефір вимикає цей файл під час встановлення. Щоб повернути його, перенесіть файл з `atmosphere/kips_disabled` до `atmosphere/kips`.
 Патч для підтримки старого homebrew більше не працює, тому деякі старі homebrew можуть перестати працювати. Щоб це виправити, пропачте їх через https://hbpatcher.alula.me/
-Старий форвардер HBMenu буде також запускатися з помилкою. Перевстановіть його з `games/Homebrew menu [03DB12780BD84000][v0].nsp` через DBI як гру. Щоб потрапити в HBMenu без форвардера, запустіть Альбоми, утримуючи кнопку R (тримайте, поки не запуститься). Подробиці тут - https://switch.customfw.xyz/hbl
+Старий форвардер HBMenu буде також запускатися з помилкою. Перевстановіть його з `games/Homebrew menu [03DB12780BD84000][v0].nsp` через Kefir Hub як гру. Щоб потрапити в HBMenu без форвардера, запустіть Альбоми, утримуючи кнопку R (тримайте, поки не запуститься). Подробиці тут - https://switch.customfw.xyz/hbl
+
+**943**
+* [**Оновлено**] [Atmosphere 1.12.3](https://github.com/Atmosphere-NX/Atmosphere/releases/tag/1.12.3) — офіційна підтримка прошивки 23.6.0: ядро, emuMMC, патч NOGC у fusee і патчі пам'яті браузера.
+* [**Додано**] [Atmosphere](https://github.com/rashevskyv/Kefirosphere) — Кефір тепер запускається з `exosphere.bin` від [Horizon-OC](https://github.com/Horizon-OC/Horizon-OC). Раніше завантаження зупинялося.
+* [**Додано**] [Atmosphere](https://github.com/rashevskyv/Kefirosphere) — патчі пам'яті [Xenosphere](https://github.com/aks796/xenosphere) для портів ігор. Програми з назвами `vita32*`, `ctr32*`, `big32*` та Autorun отримують окрему розмітку пам'яті. Інші програми працюють як раніше. Xenosphere випустила ці патчі для Atmosphere 1.12.2. На Atmosphere 1.12.3 вони працюють без змін.
+* [**Змінено**] [Atmosphere](https://github.com/rashevskyv/Kefirosphere) — Safe Mode тепер завантажує лише те, що входить до `package3`. Він ігнорує файли KIP, `exosphere.bin`, `mesosphere.bin` та `emummc.kip` на карті пам'яті. Раніше сторонній KIP працював і в Safe Mode.
+* [**Додано**] [Hekate](https://github.com/CTCaer/hekate) — підтримка модуля FS прошивки 23.6.0 і патч NOGC (FAT32 і exFAT). Офіційний hekate цієї прошивки ще не знає, тому це патч Кефіру.
+* [**Виправлено**] [Hekate](https://github.com/CTCaer/hekate) — файл `bootloader/sys/emummc.kipm` тепер збирається разом із Кефіром. Раніше в пакеті лежав старий файл без підтримки прошивок 23.x. Це стосується лише запуску emuMMC напряму через hekate (`pkg3=`).
+* [**Оновлено**] [Kefir Hub 0.14.581](https://github.com/rashevskyv/kefir-hub/releases/tag/0.14.581) — у «Деталях гри» з'явилася вкладка «Моди»: моди вмикаються й вимикаються без копіювання файлів, мод встановлюється з архіву або теки. Черга встановлення йде по іграх: гра, її оновлення, її DLC. Гра більше не питає про нове оновлення під час запуску. Пункт Nextendo прибрано.
+* [**Видалено**] [DBI](https://github.com/rashevskyv/dbi) — більше не входить до Кефіру. Встановлення ігор, MTP і збереження є в Kefir Hub. Встановлений DBI лишається на карті пам'яті, і Kefir Hub далі його оновлює. Встановити DBI будь-якою мовою можна в Kefir Hub → **Інструменти** → **Додаткові програми** → **DBI**.
+* [**Змінено**] Під час оновлення Кефіру екран показує поточний крок і файли, які обробляються.
+* [**Змінено**] Під час встановлення та оновлення Кефір переносить сторонні файли KIP з `atmosphere/kips` до `atmosphere/kips_disabled`. Застарілий KIP після оновлення прошивки дає чорний екран. Власний `kefir.kip` лишається на місці.
+* [**Оновлено**] [Ultrahand Overlay v2.6.5](https://github.com/ppkantorski/Ultrahand-Overlay/releases/tag/v2.6.5) — Додано керування авіарежимом, сном і гучністю, живі значення та стилі повзунків і оновлений кореневий пакет із системними елементами керування.
+* [**Змінено**] [sys-patch](https://github.com/impeeza/sys-patch) — оверлей зібрано на libultrahand. Він має той самий вигляд і керування, що й Ultrahand. Модуль лишився версії 1.6.3.0.
+* [**Змінено**] [sys-clk](https://github.com/retronx-team/sys-clk) — оверлей розгону зібрано на libultrahand: кольоровий курсор, списки прокручуються по колу, список частот відкривається на поточному значенні. L і R переходять на перший і останній пункт, ZL і ZR гортають сторінку. Фон береться з теми Ultrahand.
+* [**Оновлено**] [Sys Con 2.1.3](https://github.com/o0Zz/sys-con/releases/tag/2.1.3) — Виправлено відновлення мережевих контролерів після перепідключення Wi‑Fi, підтримку generic Xbox 360 Wireless Receiver і вібрацію, а також додано контролери Betop та розкладку Genius MaxFire G‑12U.
+* [**Оновлено**] [Mission Control v0.16.2](https://github.com/ndeadly/MissionControl/releases/tag/v0.16.2) — Додано повну підтримку прошивки 23.6.0 та покращено сумісність із варіантами контролерів Mad Catz C.T.R.L. R. Mission Control знову ввімкнено. Якщо у вас він був вимкнений, увімкніть його в Kefir Hub або в оверлеї.
+* [**Оновлено**] [TorrentShopNX 2.30](https://github.com/Langegen/TorrentShopNX/releases/tag/2.30) — Додано українську локалізацію, хаб Retro/PC/Homebrew, відновлювані завантаження й підтримку віддаленого TorrServer, а також теги «Обраного», автопаузу за низького заряду та виправлення навігації й зависань UI.
 
 **940**
 * [**Оновлено**] [Kefir Hub 0.14.511](https://github.com/rashevskyv/kefir-hub/releases/tag/0.14.511) — Додано підтримку Switch 2 для керування Joy-Con 2 як мишею, операцій з іграми й автокопій збережень, USB-експорт на ПК, розширені MTP/FTP, а також виправлено встановлення NSZ/XCZ і зависання потоків.
@@ -295,9 +316,30 @@
 ____
 
 #### **ENG**
-**Full support for 23.5.0 and Atmosphere 1.12.2**
+**Full support for 23.6.0 and Atmosphere 1.12.3**
+DBI is no longer a part of Kefir, Kefir Hub does its job. An installed DBI stays on the memory card. You can install DBI in any language in Kefir Hub → Tools → Software → DBI. If Kefir Hub lacks a feature that you used in DBI, tell us in Issues: https://github.com/rashevskyv/kefir-hub/issues
+Nextendo no longer works: Nintendo closed the project with a DMCA notice.
+Horizon-OC 2.6.1 does not support firmware 23.6.0: with its `hoc.kip` file the console shows a black screen. Kefir turns this file off during installation. To bring it back, move the file from `atmosphere/kips_disabled` to `atmosphere/kips`.
 The patch for legacy homebrew support no longer works, so some older homebrew applications may stop working. To fix this, patch them via https://hbpatcher.alula.me/
-The old HBMenu forwarder will also launch with an error. Reinstall it from 'games/Homebrew menu [03DB12780BD84000][v0].nsp' through DBI as a game. To access HBMenu without the forwarder, launch Album while holding the R button (hold until it opens). Details here - https://switch.customfw.xyz/hbl
+The old HBMenu forwarder will also launch with an error. Reinstall it from 'games/Homebrew menu [03DB12780BD84000][v0].nsp' through Kefir Hub as a game. To access HBMenu without the forwarder, launch Album while holding the R button (hold until it opens). Details here - https://switch.customfw.xyz/hbl
+
+**943**
+* [**Updated**] [Atmosphere 1.12.3](https://github.com/Atmosphere-NX/Atmosphere/releases/tag/1.12.3) — official support for firmware 23.6.0: kernel, emuMMC, the NOGC patch in fusee, and browser memory patches.
+* [**Added**] [Atmosphere](https://github.com/rashevskyv/Kefirosphere) — Kefir now boots with `exosphere.bin` from [Horizon-OC](https://github.com/Horizon-OC/Horizon-OC). Previously, booting would stop.
+* [**Added**] [Atmosphere](https://github.com/rashevskyv/Kefirosphere) — [Xenosphere](https://github.com/aks796/xenosphere) memory patches for game ports. Applications named `vita32*`, `ctr32*`, `big32*`, and Autorun receive a separate memory layout. Other applications work as before. Xenosphere released these patches for Atmosphere 1.12.2. They work on Atmosphere 1.12.3 without changes.
+* [**Changed**] [Atmosphere](https://github.com/rashevskyv/Kefirosphere) — Safe Mode now loads only what is included in `package3`. It ignores KIP files, `exosphere.bin`, `mesosphere.bin`, and `emummc.kip` on the memory card. Previously, third-party KIPs also worked in Safe Mode.
+* [**Added**] [Hekate](https://github.com/CTCaer/hekate) — support for the FS module of firmware 23.6.0 and the NOGC patch (FAT32 and exFAT). Official hekate does not yet know this firmware, so this is a Kefir patch.
+* [**Fixed**] [Hekate](https://github.com/CTCaer/hekate) — the `bootloader/sys/emummc.kipm` file is now built together with Kefir. Previously, the package contained an old file without support for 23.x firmware. This only affects launching emuMMC directly through hekate (`pkg3=`).
+* [**Updated**] [Kefir Hub 0.14.581](https://github.com/rashevskyv/kefir-hub/releases/tag/0.14.581) — Game details have a new Mods tab: mods turn on and off without copying files, and a mod installs from an archive or a folder. The install queue goes game by game: base, its update, its DLC. A game no longer asks about a new update at start. The Nextendo item is removed.
+* [**Removed**] [DBI](https://github.com/rashevskyv/dbi) — no longer included in Kefir. Game installation, MTP, and saves are available in Kefir Hub. Installed DBI remains on the memory card, and Kefir Hub continues to update it. You can install DBI in any language in Kefir Hub → **Tools** → **Additional applications** → **DBI**.
+* [**Changed**] When updating Kefir, the screen displays the current step and the files being processed.
+* [**Changed**] During installation and updates, Kefir moves third-party KIP files from `atmosphere/kips` to `atmosphere/kips_disabled`. An outdated KIP after a firmware update causes a black screen. The built-in `kefir.kip` remains in place.
+* [**Updated**] [Ultrahand Overlay v2.6.5](https://github.com/ppkantorski/Ultrahand-Overlay/releases/tag/v2.6.5) — Added controls for Airplane Mode, sleep, and volume, live values and slider styles, and an updated root package with system controls.
+* [**Changed**] [sys-patch](https://github.com/impeeza/sys-patch) — the overlay is built on libultrahand. It has the same appearance and controls as Ultrahand. The module remains version 1.6.3.0.
+* [**Changed**] [sys-clk](https://github.com/retronx-team/sys-clk) — the overclocking overlay is built on libultrahand: colored cursor, lists wrap around, and the frequency list opens at the current value. L and R move to the first and last item, while ZL and ZR scroll by page. The background is taken from the Ultrahand theme.
+* [**Updated**] [Sys Con 2.1.3](https://github.com/o0Zz/sys-con/releases/tag/2.1.3) — Fixed restoration of network controllers after Wi‑Fi reconnection, support for the generic Xbox 360 Wireless Receiver and vibration, and added Betop controllers and the Genius MaxFire G‑12U layout.
+* [**Updated**] [Mission Control v0.16.2](https://github.com/ndeadly/MissionControl/releases/tag/v0.16.2) — Added full support for firmware 23.6.0 and improved compatibility with Mad Catz C.T.R.L. R controller variants. Mission Control is turned on again. If it was off on your console, turn it on in Kefir Hub or in the overlay.
+* [**Updated**] [TorrentShopNX 2.30](https://github.com/Langegen/TorrentShopNX/releases/tag/2.30) — Added Ukrainian localization, a Retro/PC/Homebrew hub, resumable downloads and remote TorrServer support, as well as “Favorites” tags, auto-pause on low battery, and fixes for navigation and UI freezes.
 
 **940**
 * [**Updated**] [NXLoad v1.0.5.6](https://github.com/Small182/NXLoad/releases/tag/v1.0.5.6) — Increased the maximum catalog size and slightly updated the interface.
